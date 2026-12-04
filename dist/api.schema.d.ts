@@ -18,8 +18,6 @@ export declare const ListCanvasesQuerySchema: z.ZodObject<{
 export type ListCanvasesQuery = z.infer<typeof ListCanvasesQuerySchema>;
 export declare const GetCanvasSuggestionsQuerySchema: z.ZodObject<{
     q: z.ZodOptional<z.ZodString>;
-    c: z.ZodOptional<z.ZodString>;
-    t: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type GetCanvasSuggestionsQuery = z.infer<typeof GetCanvasSuggestionsQuerySchema>;
 export declare const GetCanvasAvailabilityQuerySchema: z.ZodObject<{
@@ -97,8 +95,8 @@ export declare const GetCanvasSuggestionsRequestSchema: z.ZodOptional<z.ZodObjec
 export type GetCanvasSuggestionsRequest = z.infer<typeof GetCanvasSuggestionsRequestSchema>;
 export declare const GetCanvasSuggestionsResponseSchema: z.ZodObject<{
     '@type': z.ZodOptional<z.ZodLiteral<"GetCanvasSuggestionsResponse">>;
-    c: z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>;
-    s: z.ZodArray<z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>>;
+    c: z.ZodString;
+    s: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type GetCanvasSuggestionsResponse = z.infer<typeof GetCanvasSuggestionsResponseSchema>;
 export declare const GetCanvasAvailabilityRequestSchema: z.ZodOptional<z.ZodObject<{
@@ -678,8 +676,8 @@ export declare const CanvasDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     next_token: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodOptional<z.ZodLiteral<"GetCanvasSuggestionsResponse">>;
-    c: z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>;
-    s: z.ZodArray<z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>>;
+    c: z.ZodString;
+    s: z.ZodArray<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"GetCanvasAvailabilityResponse">;
     is_available: z.ZodBoolean;

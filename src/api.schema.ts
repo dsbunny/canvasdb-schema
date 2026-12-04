@@ -49,8 +49,6 @@ export type ListCanvasesQuery = z.infer<typeof ListCanvasesQuerySchema>;
 
 export const GetCanvasSuggestionsQuerySchema = z.object({
 	q: z.string().optional(),
-	c: z.string().optional(),
-	t: z.string().optional(),
 }).register(dsbunnyRegistry, {
 	id: 'GetCanvasSuggestionsQuerySchema',
 	description: 'Get canvas suggestions query schema',
@@ -103,10 +101,10 @@ export type GetCanvasSuggestionsRequest = z.infer<typeof GetCanvasSuggestionsReq
 export const GetCanvasSuggestionsResponseSchema = z.object({
 	'@type': z.literal('GetCanvasSuggestionsResponse').optional()
 		.describe('Type of the get canvas suggestions response'),
-	c: z.tuple([z.string(), z.string().nullable()])
-		.describe('Canvas name auto-complete for given prefix'),
-	s: z.array(z.tuple([z.string(), z.string().nullable()]))
-		.describe('Canvas name suggestions for given input'),
+	c: z.string()
+		.describe('Canvas name or tag auto-complete for given prefix'),
+	s: z.array(z.string())
+		.describe('Canvas name and tag suggestions for given input'),
 }).register(dsbunnyRegistry, {
 	id: 'GetCanvasSuggestionsResponseSchema',
 	description: 'Get canvas suggestions response schema',
