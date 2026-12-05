@@ -11,7 +11,8 @@ export type Viewport = z.infer<typeof ViewportSchema>;
 export declare const CanvasBaseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CanvasBase">;
     name: z.ZodString;
-    tags: z.ZodArray<z.ZodString>;
+    user_tags: z.ZodArray<z.ZodString>;
+    system_tags: z.ZodArray<z.ZodString>;
     width: z.ZodNumber;
     height: z.ZodNumber;
     frame_rate: z.ZodNumber;
@@ -70,11 +71,13 @@ export declare const CanvasMetadataSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CanvasMetadata">;
     modify_timestamp: z.ZodISODateTime;
     is_deleted: z.ZodDefault<z.ZodBoolean>;
+    tags: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type CanvasMetadata = z.infer<typeof CanvasMetadataSchema>;
 export declare const CanvasSchema: z.ZodObject<{
     name: z.ZodString;
-    tags: z.ZodArray<z.ZodString>;
+    user_tags: z.ZodArray<z.ZodString>;
+    system_tags: z.ZodArray<z.ZodString>;
     width: z.ZodNumber;
     height: z.ZodNumber;
     frame_rate: z.ZodNumber;
@@ -122,6 +125,7 @@ export declare const CanvasSchema: z.ZodObject<{
     create_timestamp: z.ZodISODateTime;
     modify_timestamp: z.ZodISODateTime;
     is_deleted: z.ZodDefault<z.ZodBoolean>;
+    tags: z.ZodArray<z.ZodString>;
     '@type': z.ZodLiteral<"Canvas">;
 }, z.core.$strip>;
 export type Canvas = z.infer<typeof CanvasSchema>;

@@ -36,7 +36,8 @@ export declare const ListCanvasesResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"ListCanvasesResponse">;
     canvases: z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -84,6 +85,7 @@ export declare const ListCanvasesResponseSchema: z.ZodObject<{
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"Canvas">;
     }, z.core.$strip>>;
     next_token: z.ZodNullable<z.ZodString>;
@@ -116,7 +118,8 @@ export declare const ListDeletedCanvasesResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"ListDeletedCanvasesResponse">;
     canvases: z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -164,6 +167,7 @@ export declare const ListDeletedCanvasesResponseSchema: z.ZodObject<{
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"Canvas">;
     }, z.core.$strip>>;
     next_token: z.ZodNullable<z.ZodString>;
@@ -174,7 +178,8 @@ export declare const CreateCanvasBodySchema: z.ZodObject<{
     canvas_data: z.ZodObject<{
         '@type': z.ZodLiteral<"CanvasBase">;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -226,7 +231,8 @@ export declare const CreateCanvasRequestSchema: z.ZodObject<{
     canvas_data: z.ZodObject<{
         '@type': z.ZodLiteral<"CanvasBase">;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -291,7 +297,8 @@ export declare const GetCanvasResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetCanvasResponse">;
     canvas: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -339,6 +346,7 @@ export declare const GetCanvasResponseSchema: z.ZodObject<{
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"Canvas">;
     }, z.core.$strip>;
 }, z.core.$strip>;
@@ -359,7 +367,8 @@ export declare const RecoverCanvasResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RecoverCanvasResponse">;
     canvas: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -407,6 +416,7 @@ export declare const RecoverCanvasResponseSchema: z.ZodObject<{
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"Canvas">;
     }, z.core.$strip>;
 }, z.core.$strip>;
@@ -475,7 +485,8 @@ export declare const PatchCanvasResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchCanvasResponse">;
     canvas: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -523,6 +534,7 @@ export declare const PatchCanvasResponseSchema: z.ZodObject<{
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"Canvas">;
     }, z.core.$strip>;
 }, z.core.$strip>;
@@ -540,7 +552,8 @@ export declare const CanvasDbRequestSchema: z.ZodUnion<readonly [z.ZodOptional<z
     canvas_data: z.ZodObject<{
         '@type': z.ZodLiteral<"CanvasBase">;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -623,7 +636,8 @@ export declare const CanvasDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"ListCanvasesResponse">;
     canvases: z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -671,6 +685,7 @@ export declare const CanvasDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"Canvas">;
     }, z.core.$strip>>;
     next_token: z.ZodNullable<z.ZodString>;
@@ -685,7 +700,8 @@ export declare const CanvasDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"ListDeletedCanvasesResponse">;
     canvases: z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -733,6 +749,7 @@ export declare const CanvasDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"Canvas">;
     }, z.core.$strip>>;
     next_token: z.ZodNullable<z.ZodString>;
@@ -748,7 +765,8 @@ export declare const CanvasDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"GetCanvasResponse">;
     canvas: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -796,6 +814,7 @@ export declare const CanvasDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"Canvas">;
     }, z.core.$strip>;
 }, z.core.$strip>, z.ZodObject<{
@@ -804,7 +823,8 @@ export declare const CanvasDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"RecoverCanvasResponse">;
     canvas: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -852,13 +872,15 @@ export declare const CanvasDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"Canvas">;
     }, z.core.$strip>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"PatchCanvasResponse">;
     canvas: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         width: z.ZodNumber;
         height: z.ZodNumber;
         frame_rate: z.ZodNumber;
@@ -906,6 +928,7 @@ export declare const CanvasDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"Canvas">;
     }, z.core.$strip>;
 }, z.core.$strip>, z.ZodObject<{

@@ -24,8 +24,10 @@ export const CanvasBaseSchema = z.object({
         .describe('Type of the canvas base'),
     name: z.string()
         .describe('A descriptive name for the canvas'),
-    tags: z.array(z.string()).min(1).max(100)
-        .describe('The tags of the canvas'),
+    user_tags: z.array(z.string().max(64))
+        .describe('The user tags of the canvas'),
+    system_tags: z.array(z.string().max(64))
+        .describe('The system tags of the canvas'),
     width: z.number().int().min(1).max(99999)
         .describe('The width of the canvas'),
     height: z.number().int().min(1).max(99999)
@@ -60,6 +62,8 @@ export const CanvasMetadataSchema = CanvasRegistrationSchema.extend({
         .describe('The ISO datetime of when the canvas was last modified'),
     is_deleted: z.boolean().default(false)
         .describe('Whether the canvas is deleted'),
+    tags: z.array(z.string().max(64))
+        .describe('The tags of the canvas'),
 }).register(dsbunnyRegistry, {
     id: 'CanvasMetadataSchema',
     description: 'The metadata of the canvas',
