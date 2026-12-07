@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
 import { ErrorResponseSchema } from "@dsbunny/error-schema";
@@ -26,7 +33,7 @@ export const ListCanvasesQuerySchema = z.object({
     max_results: z.string().optional(),
     next_token: z.string().optional(),
     q: z.string().optional(),
-    id: commaSeparatedStrings.optional(),
+    canvas_id: commaSeparatedStrings.optional(),
     tags: commaSeparatedStrings.optional(),
 }).register(dsbunnyRegistry, {
     id: 'ListCanvasesQuerySchema',
@@ -45,7 +52,7 @@ export const GetCanvasAvailabilityQuerySchema = z.object({
     description: 'Get canvas availability query schema',
 });
 export const CanvasIdParamsSchema = z.object({
-    canvasId: z.string(),
+    canvas_id: z.string(),
 }).register(dsbunnyRegistry, {
     id: 'CanvasIdParamsSchema',
     description: 'Canvas ID path parameter schema',
@@ -125,8 +132,6 @@ export const CreateCanvasBodySchema = z.object({
     id: 'CreateCanvasRequestSchema',
     description: 'Create canvas request body schema',
 });
-/** @deprecated Use CreateCanvasBodySchema. */
-export const CreateCanvasRequestSchema = CreateCanvasBodySchema;
 export const CreateCanvasResponseSchema = z.object({
     '@type': z.literal('CreateCanvasResponse')
         .describe('Type of the create canvas response'),
@@ -189,8 +194,6 @@ export const PatchCanvasBodySchema = z.object({
     id: 'PatchCanvasRequestSchema',
     description: 'Patch canvas request body schema',
 });
-/** @deprecated Use PatchCanvasBodySchema. */
-export const PatchCanvasRequestSchema = PatchCanvasBodySchema;
 export const PatchCanvasResponseSchema = z.object({
     '@type': z.literal('PatchCanvasResponse')
         .describe('Type of the patch canvas response'),

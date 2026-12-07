@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
@@ -39,7 +46,7 @@ export const ListCanvasesQuerySchema = z.object({
 	max_results: z.string().optional(),
 	next_token: z.string().optional(),
 	q: z.string().optional(),
-	id: commaSeparatedStrings.optional(),
+	canvas_id: commaSeparatedStrings.optional(),
 	tags: commaSeparatedStrings.optional(),
 }).register(dsbunnyRegistry, {
 	id: 'ListCanvasesQuerySchema',
@@ -64,7 +71,7 @@ export const GetCanvasAvailabilityQuerySchema = z.object({
 export type GetCanvasAvailabilityQuery = z.infer<typeof GetCanvasAvailabilityQuerySchema>;
 
 export const CanvasIdParamsSchema = z.object({
-	canvasId: z.string(),
+	canvas_id: z.string(),
 }).register(dsbunnyRegistry, {
 	id: 'CanvasIdParamsSchema',
 	description: 'Canvas ID path parameter schema',
@@ -159,10 +166,6 @@ export const CreateCanvasBodySchema = z.object({
 	description: 'Create canvas request body schema',
 });
 export type CreateCanvasBody = z.infer<typeof CreateCanvasBodySchema>;
-/** @deprecated Use CreateCanvasBodySchema. */
-export const CreateCanvasRequestSchema = CreateCanvasBodySchema;
-/** @deprecated Use CreateCanvasBody. */
-export type CreateCanvasRequest = CreateCanvasBody;
 export const CreateCanvasResponseSchema = z.object({
 	'@type': z.literal('CreateCanvasResponse')
 		.describe('Type of the create canvas response'),
@@ -237,10 +240,6 @@ export const PatchCanvasBodySchema = z.object({
 	description: 'Patch canvas request body schema',
 });
 export type PatchCanvasBody = z.infer<typeof PatchCanvasBodySchema>;
-/** @deprecated Use PatchCanvasBodySchema. */
-export const PatchCanvasRequestSchema = PatchCanvasBodySchema;
-/** @deprecated Use PatchCanvasBody. */
-export type PatchCanvasRequest = PatchCanvasBody;
 export const PatchCanvasResponseSchema = z.object({
 	'@type': z.literal('PatchCanvasResponse')
 		.describe('Type of the patch canvas response'),

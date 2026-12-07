@@ -1,4 +1,13 @@
 # Changelog
+## v9.0.19
+- Convert query and path parameters to follow snake_case.
+- Remove deprecated schemas.
+- Split `tags` into `user_tags` and `system_tags`.
+- Normalize autocomplete & suggest response schema with other services.
+- Add `/api/v1/ping` endpoint for connection testing.
+- Migrate to `canvas_id` to lower _id_ confusion.
+- Migrate to flexible `canvas_id`/`tags` list query parameters.
+
 ## v8.0.18
 - Add `@type` fields to all schemas to enable discovery.
 - Nest schema structures to preserve `@type` values.
