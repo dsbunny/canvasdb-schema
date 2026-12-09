@@ -1,5 +1,6 @@
 # Changelog
 ## v9.0.19
+- Add optional `client_request_token` to the request for canvas creation.
 - Convert query and path parameters to follow snake_case.
 - Remove deprecated schemas.
 - Split `tags` into `user_tags` and `system_tags`.

@@ -175,6 +175,7 @@ export declare const ListDeletedCanvasesResponseSchema: z.ZodObject<{
 export type ListDeletedCanvasesResponse = z.infer<typeof ListDeletedCanvasesResponseSchema>;
 export declare const CreateCanvasBodySchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateCanvasRequest">;
+    client_request_token: z.ZodOptional<z.ZodString>;
     canvas_data: z.ZodObject<{
         '@type': z.ZodLiteral<"CanvasBase">;
         name: z.ZodString;
@@ -464,6 +465,7 @@ export declare const CanvasDbRequestSchema: z.ZodUnion<readonly [z.ZodOptional<z
     '@type': z.ZodLiteral<"ListDeletedCanvasesRequest">;
 }, z.core.$strip>>, z.ZodObject<{
     '@type': z.ZodLiteral<"CreateCanvasRequest">;
+    client_request_token: z.ZodOptional<z.ZodString>;
     canvas_data: z.ZodObject<{
         '@type': z.ZodLiteral<"CanvasBase">;
         name: z.ZodString;

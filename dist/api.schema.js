@@ -126,6 +126,8 @@ export const ListDeletedCanvasesResponseSchema = z.object({
 export const CreateCanvasBodySchema = z.object({
     '@type': z.literal('CreateCanvasRequest')
         .describe('Type of the create canvas request'),
+    client_request_token: z.string().max(64).optional()
+        .describe('Client request token for short-term idempotency.'),
     canvas_data: CanvasBaseSchema
         .describe('Data of the canvas to be created'),
 }).register(dsbunnyRegistry, {
