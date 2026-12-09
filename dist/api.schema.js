@@ -57,13 +57,6 @@ export const CanvasIdParamsSchema = z.object({
     id: 'CanvasIdParamsSchema',
     description: 'Canvas ID path parameter schema',
 });
-export const ListCanvasesRequestSchema = z.object({
-    '@type': z.literal('ListCanvasesRequest')
-        .describe('Type of the list canvases request'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'ListCanvasesRequestSchema',
-    description: 'List canvases request schema',
-});
 export const ListCanvasesResponseSchema = z.object({
     '@type': z.literal('ListCanvasesResponse')
         .describe('Type of the list canvases response'),
@@ -72,13 +65,6 @@ export const ListCanvasesResponseSchema = z.object({
 }).register(dsbunnyRegistry, {
     id: 'ListCanvasesResponseSchema',
     description: 'List canvases response schema',
-});
-export const GetCanvasSuggestionsRequestSchema = z.object({
-    '@type': z.literal('GetCanvasSuggestionsRequest')
-        .describe('Type of the get canvas suggestions request'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'GetCanvasSuggestionsRequestSchema',
-    description: 'Get canvas suggestions request schema',
 });
 export const GetCanvasSuggestionsResponseSchema = z.object({
     '@type': z.literal('GetCanvasSuggestionsResponse').optional()
@@ -91,13 +77,6 @@ export const GetCanvasSuggestionsResponseSchema = z.object({
     id: 'GetCanvasSuggestionsResponseSchema',
     description: 'Get canvas suggestions response schema',
 });
-export const GetCanvasAvailabilityRequestSchema = z.object({
-    '@type': z.literal('GetCanvasAvailabilityRequest')
-        .describe('Type of the get canvas availability request'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'GetCanvasAvailabilityRequestSchema',
-    description: 'Get canvas availability request schema',
-});
 export const GetCanvasAvailabilityResponseSchema = z.object({
     '@type': z.literal('GetCanvasAvailabilityResponse')
         .describe('Type of the get canvas availability response'),
@@ -107,32 +86,16 @@ export const GetCanvasAvailabilityResponseSchema = z.object({
     id: 'GetCanvasAvailabilityResponseSchema',
     description: 'Get canvas availability response schema',
 });
-export const ListDeletedCanvasesRequestSchema = z.object({
-    '@type': z.literal('ListDeletedCanvasesRequest')
-        .describe('Type of the list deleted canvases request'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'ListDeletedCanvasesRequestSchema',
-    description: 'List deleted canvases request schema',
-});
-export const ListDeletedCanvasesResponseSchema = z.object({
-    '@type': z.literal('ListDeletedCanvasesResponse')
-        .describe('Type of the list deleted canvases response'),
-    canvases: z.array(CanvasSchema),
-    next_token: z.string().nullable(),
-}).register(dsbunnyRegistry, {
-    id: 'ListDeletedCanvasesResponseSchema',
-    description: 'List deleted canvases response schema',
-});
 export const CreateCanvasBodySchema = z.object({
-    '@type': z.literal('CreateCanvasRequest')
-        .describe('Type of the create canvas request'),
+    '@type': z.literal('CreateCanvasBody')
+        .describe('Type of the create canvas body'),
     client_request_token: z.string().max(64).optional()
         .describe('Client request token for short-term idempotency.'),
     canvas_data: CanvasBaseSchema
         .describe('Data of the canvas to be created'),
 }).register(dsbunnyRegistry, {
-    id: 'CreateCanvasRequestSchema',
-    description: 'Create canvas request body schema',
+    id: 'CreateCanvasBodySchema',
+    description: 'Create canvas body schema',
 });
 export const CreateCanvasResponseSchema = z.object({
     '@type': z.literal('CreateCanvasResponse')
@@ -143,13 +106,6 @@ export const CreateCanvasResponseSchema = z.object({
     id: 'CreateCanvasResponseSchema',
     description: 'Create canvas response schema',
 });
-export const GetCanvasRequestSchema = z.object({
-    '@type': z.literal('GetCanvasRequest')
-        .describe('Type of the get canvas request'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'GetCanvasRequestSchema',
-    description: 'Get canvas request schema',
-});
 export const GetCanvasResponseSchema = z.object({
     '@type': z.literal('GetCanvasResponse')
         .describe('Type of the get canvas response'),
@@ -159,13 +115,6 @@ export const GetCanvasResponseSchema = z.object({
     id: 'GetCanvasResponseSchema',
     description: 'Get canvas response schema',
 });
-export const DeleteCanvasRequestSchema = z.object({
-    '@type': z.literal('DeleteCanvasRequest')
-        .describe('Type of the delete canvas request'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'DeleteCanvasRequestSchema',
-    description: 'Delete canvas request schema',
-});
 export const DeleteCanvasResponseSchema = z.object({
     '@type': z.literal('DeleteCanvasResponse')
         .describe('Type of the delete canvas response'),
@@ -173,13 +122,9 @@ export const DeleteCanvasResponseSchema = z.object({
     id: 'DeleteCanvasResponseSchema',
     description: 'Delete canvas response schema',
 });
-export const RecoverCanvasRequestSchema = z.object({
-    '@type': z.literal('RecoverCanvasRequest')
-        .describe('Type of the recover canvas request'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'RecoverCanvasRequestSchema',
-    description: 'Recover canvas request schema',
-});
+/**
+ * @internal Pending UI design for recover canvas request.
+ */
 export const RecoverCanvasResponseSchema = z.object({
     '@type': z.literal('RecoverCanvasResponse')
         .describe('Type of the recover canvas response'),
@@ -190,11 +135,11 @@ export const RecoverCanvasResponseSchema = z.object({
     description: 'Recover canvas response schema',
 });
 export const PatchCanvasBodySchema = z.object({
-    '@type': z.literal('PatchCanvasRequest'),
+    '@type': z.literal('PatchCanvasBody'),
     patch_operations: z.array(JsonPatchOperationSchema).max(50),
 }).register(dsbunnyRegistry, {
-    id: 'PatchCanvasRequestSchema',
-    description: 'Patch canvas request body schema',
+    id: 'PatchCanvasBodySchema',
+    description: 'Patch canvas body schema',
 });
 export const PatchCanvasResponseSchema = z.object({
     '@type': z.literal('PatchCanvasResponse')
@@ -207,25 +152,17 @@ export const PatchCanvasResponseSchema = z.object({
 });
 // #endregion
 // #region API
-export const CanvasDbRequestSchema = z.union([
-    ListCanvasesRequestSchema,
-    GetCanvasSuggestionsRequestSchema,
-    GetCanvasAvailabilityRequestSchema,
-    ListDeletedCanvasesRequestSchema,
+export const CanvasDbBodySchema = z.union([
     CreateCanvasBodySchema,
-    GetCanvasRequestSchema,
-    DeleteCanvasRequestSchema,
-    RecoverCanvasRequestSchema,
     PatchCanvasBodySchema,
 ]).register(dsbunnyRegistry, {
-    id: 'CanvasDbRequestSchema',
-    description: 'CanvasDB request schema',
+    id: 'CanvasDbBodySchema',
+    description: 'CanvasDB body schema',
 });
 export const CanvasDbResponseSchema = z.union([
     ListCanvasesResponseSchema,
     GetCanvasSuggestionsResponseSchema,
     GetCanvasAvailabilityResponseSchema,
-    ListDeletedCanvasesResponseSchema,
     CreateCanvasResponseSchema,
     GetCanvasResponseSchema,
     DeleteCanvasResponseSchema,
